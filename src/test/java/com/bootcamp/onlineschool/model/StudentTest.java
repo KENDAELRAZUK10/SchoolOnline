@@ -41,6 +41,16 @@ public class StudentTest {
 
         Student invalidStudent = new Student("STU002", "Jane Doe", "invalid-email", 23 ,3.0);
         assertFalse(invalidStudent.isValidEmail());
+        Student std1= new Student("STU003", "Alice", "alice@school.edu", 21, 3.5);
+        assertTrue(std1.isValidEmail());
+        Student std2= new Student("STU004", "Bob", "bob.se@school.edu", 22, 3.8);
+        assertTrue(std2.isValidEmail());
+        Student std3= new Student("STU005", "Charlie", "charlie@gmail.com", 23, 3.2);
+        assertFalse(std3.isValidEmail());
+        Student std4= new Student("STU006", "David", "david@school.com", 24, 3.9);
+        assertFalse(std4.isValidEmail());
+        Student std5= new Student("STU007", "Eve","Invalid", 25, 3.1);
+        assertFalse(std5.isValidEmail());
     }
 
     @Test
