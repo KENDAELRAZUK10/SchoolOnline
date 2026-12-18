@@ -43,13 +43,13 @@ public class StudentTest {
         assertFalse(invalidStudent.isValidEmail());
     }
 
-      @Test
+    @Test
     @DisplayName("Should set and get age correctly")
     public void testAgeSetterGetter() {
       student.setAge(16);
       assertEquals(16, student.getAge());
-      student.setAge(25);
-      assertEquals(25, student.getAge());
+      student.setAge(50);
+      assertEquals(50, student.getAge());
       student.setAge(100);
       assertEquals(100, student.getAge());
     }
