@@ -1,8 +1,10 @@
 package com.bootcamp.onlineschool;
 
 import com.bootcamp.onlineschool.model.Student;
+import com.bootcamp.onlineschool.model.Course;
 import java.util.*;
 import java.util.stream.Collectors;
+
 
 /**
  * StudentRegistry class demonstrating:
@@ -15,12 +17,13 @@ import java.util.stream.Collectors;
 public class StudentRegistry {
     private List<Student> students;
     private Map<String, Student> studentMap;
-    
+    private Map<String, List<Course>> enrollments;
     public StudentRegistry() {
         this.students = new ArrayList<>();
         this.studentMap = new HashMap<>();
+        this.enrollments = new HashMap<>();
     }
-    
+
     /**
      * Add a student to the registry
      */
