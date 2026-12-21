@@ -1,6 +1,7 @@
 package com.bootcamp.onlineschool;
 
 import com.bootcamp.onlineschool.model.Student;
+import com.bootcamp.onlineschool.model.Course;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.DisplayName;
