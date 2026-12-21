@@ -71,6 +71,30 @@ student3 = new Student("STU003", "Charlie Brown", "charlie@school.edu", 20, 3.9)
         assertNull(notFound);
     }
     
+
+@Test
+@DisplayName("Should find student by email")
+public void testFindStudentByEmail() {
+    registry.addStudent(student1);
+    registry.addStudent(student2);
+
+    Student found = registry.findStudentByEmail("alice@school.edu");
+    assertNotNull(found);
+    assertEquals("Alice Johnson", found.getName());
+
+    Student notFound = registry.findStudentByEmail("unknown@school.edu");
+    assertNull(notFound);
+
+    assertNull(registry.findStudentByEmail(null));
+    assertNull(registry.findStudentByEmail(""));
+
+    Student caseInsensitive =
+            registry.findStudentByEmail("ALICE@school.edu");
+
+    assertNotNull(caseInsensitive);
+    assertEquals("Alice Johnson", caseInsensitive.getName());
+}
+
     @Test
     @DisplayName("Should find students by name")
     public void testFindStudentsByName() {

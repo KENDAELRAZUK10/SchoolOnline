@@ -58,6 +58,26 @@ public class StudentRegistry {
         return studentMap.get(studentId);
     }
     
+
+
+/**
+ * Find a student by email
+ */
+public Student findStudentByEmail(String email) {
+    if (email == null || email.isEmpty()) {
+        return null;
+    }
+
+    for (Student student : students) {
+        if (student.getEmail() != null
+                && student.getEmail().equalsIgnoreCase(email)) {
+            return student;
+        }
+    }
+
+    return null;
+}
+
     /**
      * Find students by name (partial match)
      */
