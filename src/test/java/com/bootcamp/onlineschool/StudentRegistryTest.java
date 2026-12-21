@@ -29,9 +29,9 @@ public class StudentRegistryTest {
     @BeforeEach
     public void setUp() {
         registry = new StudentRegistry();
-        student1 = new Student("STU001", "Alice Johnson", "alice@school.edu", 3.8);
-        student2 = new Student("STU002", "Bob Smith", "bob@school.edu", 3.5);
-        student3 = new Student("STU003", "Charlie Brown", "charlie@school.edu", 3.9);
+        student1 = new Student("STU001", "Alice Johnson", "alice@school.edu", 19, 3.8);
+student2 = new Student("STU002", "Bob Smith", "bob@school.edu", 22, 3.5);
+student3 = new Student("STU003", "Charlie Brown", "charlie@school.edu", 20, 3.9);
     }
     
     @Test
@@ -53,7 +53,7 @@ public class StudentRegistryTest {
     @Test
     @DisplayName("Should throw exception when adding student with invalid email")
     public void testAddStudentWithInvalidEmail() {
-        Student invalidStudent = new Student("STU004", "Invalid", "invalid-email");
+        Student invalidStudent = new Student("STU004", "Invalid", "invalid-email", 21);
         assertThrows(IllegalArgumentException.class, () -> registry.addStudent(invalidStudent));
     }
     
@@ -113,6 +113,16 @@ public class StudentRegistryTest {
         assertEquals("Alice Johnson", sorted.get(0).getName());
         assertEquals("Bob Smith", sorted.get(1).getName());
         assertEquals("Charlie Brown", sorted.get(2).getName());
+    }
+
+    @Test
+    @DisplayName("Should enroll student in course")
+    public void testEnrollStudentInCourse(){
+        registry.addStudent(student1);
+
+        Course course = new Course("CS101", "Java Programming", 3);
+        boolean enrolled = registry.enrollStudentInCourse("STU001", course);
+        assertTrue(enrolled);
     }
     
     @Test
