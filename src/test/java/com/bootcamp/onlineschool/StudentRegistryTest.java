@@ -29,9 +29,9 @@ public class StudentRegistryTest {
     @BeforeEach
     public void setUp() {
         registry = new StudentRegistry();
-        student1 = new Student("STU001", "Alice Johnson", "alice@school.edu", 19, 3.8);
-student2 = new Student("STU002", "Bob Smith", "bob@school.edu", 22, 3.5);
-student3 = new Student("STU003", "Charlie Brown", "charlie@school.edu", 20, 3.9);
+        student1 = new Student("STU001", "Alice Johnson", "alice@school.edu", 20, 3.8);
+        student2 = new Student("STU002", "Bob Smith", "bob@school.edu", 19, 3.5);
+        student3 = new Student("STU003", "Charlie Brown", "charlie@school.edu", 22, 3.9);
     }
     
     @Test
@@ -53,7 +53,7 @@ student3 = new Student("STU003", "Charlie Brown", "charlie@school.edu", 20, 3.9)
     @Test
     @DisplayName("Should throw exception when adding student with invalid email")
     public void testAddStudentWithInvalidEmail() {
-        Student invalidStudent = new Student("STU004", "Invalid", "invalid-email", 21);
+        Student invalidStudent = new Student("STU004", "Invalid", "invalid-email", 21, 3.0);
         assertThrows(IllegalArgumentException.class, () -> registry.addStudent(invalidStudent));
     }
     
@@ -71,7 +71,6 @@ student3 = new Student("STU003", "Charlie Brown", "charlie@school.edu", 20, 3.9)
         assertNull(notFound);
     }
     
-
 @Test
 @DisplayName("Should find student by email")
 public void testFindStudentByEmail() {
